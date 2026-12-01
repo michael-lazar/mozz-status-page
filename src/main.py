@@ -356,6 +356,12 @@ async def check_slashdot() -> bool:
     return response.status_code == 200
 
 
+@register("ascii-editor", title="Ascii Plates", url="https://ascii-editor.mozz.us", group="WWW")
+async def check_ascii_editor() -> bool:
+    response = await fetch_www("https://ascii-editor.mozz.us")
+    return response.status_code == 200
+
+
 @register("gopher-homepage", title="Gopher Homepage", url="gopher://mozz.us", group="Gopher")
 async def check_gopher_mozz_us() -> bool:
     response = await fetch_tcp("mozz.us", 70, b"\r\n")
